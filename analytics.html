@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}Analytics{% endblock %}
+{% block content %}
+<h2>Analytics Dashboard</h2>
+{% if not options %}<div class="alert alert-warning">No reviewed products in the database yet.</div>{% else %}
+<div class="panel mb-3"><label class="form-label fw-semibold">Choose a product (most reviewed first)</label>
+  <select id="product-select" class="form-select">{% for o in options %}<option value="{{ o.product_id }}" {{ 'selected' if o.product_id == pid }}>{{ o.name[:90] }} ({{ o.n }} reviews)</option>{% endfor %}</select></div>
+<div id="rec-box"></div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="panel"><h6>Sentiment share</h6><canvas id="chart-pie"></canvas></div></div>
+  <div class="col-md-6"><div class="panel"><h6>Review counts</h6><canvas id="chart-bar"></canvas></div></div>
+  <div class="col-md-6"><div class="panel"><h6>Rating distribution</h6><canvas id="chart-rating"></canvas></div></div>
+  <div class="col-md-6"><div class="panel"><h6>Customer satisfaction</h6><canvas id="chart-sat"></canvas></div></div>
+</div>
+<div class="panel mt-3"><h6>Product comparison</h6>
+  <div class="row g-2 mb-3"><div class="col-md-9"><select id="compare-select" class="form-select" multiple size="5">
+    {% for o in options %}<option value="{{ o.product_id }}">{{ o.name[:90] }}</option>{% endfor %}</select>
+    <div class="form-text">Hold Ctrl (Cmd on Mac) to select up to 12 products. Leave empty for the 6 most reviewed.</div></div>
+  <div class="col-md-3"><button id="compare-btn" class="btn btn-primary w-100">Compare</button></div></div>
+  <canvas id="chart-compare" style="max-height:380px"></canvas></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>{% endblock %}

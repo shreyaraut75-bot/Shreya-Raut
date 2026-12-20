@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Sentiment Analysis{% endblock %}
+{% block content %}
+<h2>Sentiment Analysis</h2>
+<p class="text-muted">Write a product review and the trained model predicts whether it is Positive, Neutral or Negative.</p>
+{% if not model_ready %}<div class="alert alert-warning">The model is not trained yet. Run <code>python train_model.py</code> and restart the app.</div>{% endif %}
+<div class="panel"><textarea id="review-text" class="form-control" rows="5" placeholder="e.g. The battery is great but delivery was not on time"></textarea>
+<button id="analyse-btn" class="btn btn-primary mt-3">Analyse Sentiment</button></div>
+<div id="result"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/sentiment.js') }}"></script>{% endblock %}

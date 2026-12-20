@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Products{% endblock %}
+{% block content %}
+<h2 class="mb-3">Products</h2>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-12 col-md-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Search"></div>
+  <div class="col-6 col-md-3"><select class="form-select" name="category"><option value="">All categories</option>
+    {% for c in categories %}<option value="{{ c.category }}" {{ 'selected' if c.category == category }}>{{ c.category }} ({{ c.n }})</option>{% endfor %}</select></div>
+  <div class="col-6 col-md-3"><select class="form-select" name="sort">{% for k, l in sorts %}<option value="{{ k }}" {{ 'selected' if k == sort }}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="col-12 col-md-2"><button class="btn btn-primary w-100">Apply</button></div>
+</form>
+<p class="text-muted">{{ total }} products found</p>
+<div class="row g-3">{% for p in items %}{% include '_card.html' %}{% else %}<p>No products match your filters.</p>{% endfor %}</div>
+{% if pages > 1 %}
+<nav class="mt-4"><ul class="pagination justify-content-center">
+  <li class="page-item {{ 'disabled' if page <= 1 }}"><a class="page-link" href="{{ url_for('products', q=q, category=category, sort=sort, page=page-1) }}">Previous</a></li>
+  <li class="page-item disabled"><span class="page-link">Page {{ page }} of {{ pages }}</span></li>
+  <li class="page-item {{ 'disabled' if page >= pages }}"><a class="page-link" href="{{ url_for('products', q=q, category=category, sort=sort, page=page+1) }}">Next</a></li>
+</ul></nav>{% endif %}
+{% endblock %}

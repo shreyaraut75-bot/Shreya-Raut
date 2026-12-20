@@ -1,0 +1,23 @@
+:root{--rm-primary:#4F46E5;--rm-bg:#F5F7FB;--rm-text:#1F2937;--rm-header:#111827;--rm-accent:#A5B4FC}
+body{background:var(--rm-bg);color:var(--rm-text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.navbar-rm{background:var(--rm-header)}.navbar-rm .navbar-brand span{color:var(--rm-accent)}
+.navbar-rm .nav-link{color:#d1d5db}.navbar-rm .nav-link:hover,.navbar-rm .nav-link.active{color:#fff}
+.btn-primary{--bs-btn-bg:var(--rm-primary);--bs-btn-border-color:var(--rm-primary);--bs-btn-hover-bg:#4338ca;--bs-btn-hover-border-color:#4338ca}
+.btn-outline-primary{--bs-btn-color:var(--rm-primary);--bs-btn-border-color:var(--rm-primary);--bs-btn-hover-bg:var(--rm-primary);--bs-btn-hover-border-color:var(--rm-primary)}
+.hero{background:linear-gradient(135deg,var(--rm-header),var(--rm-primary));color:#fff;border-radius:18px;padding:3rem 1.5rem}
+.hero p{color:#e0e7ff}
+.pcard{border:1px solid #e5e7eb;border-radius:14px;transition:.18s;overflow:hidden;background:#fff}
+.pcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(79,70,229,.18)}
+.pimg{height:190px;display:flex;align-items:center;justify-content:center;background:#fff;padding:10px}
+.pimg img{max-height:100%;max-width:100%;object-fit:contain}
+.noimg{height:100%;width:100%;display:flex;align-items:center;justify-content:center;background:#eef2ff;color:#6b7280;font-size:.85rem;border-radius:8px}
+.pname{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;min-height:2.6em}
+.pdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.85rem;color:#6b7280;min-height:2.6em}
+.rating-pill{background:#16a34a;color:#fff;border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:600}
+.rating-pill.low{background:#e65100}
+.panel{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:1.25rem}
+.sent-pos{background:#16a34a}.sent-neu{background:#9ca3af}.sent-neg{background:#dc2626}
+.review{border-top:1px solid #e5e7eb;padding:.8rem 0}
+.stat{text-align:center;border-radius:10px;background:var(--rm-bg);padding:.6rem}.stat b{font-size:1.4rem;display:block}
+mark{background:var(--rm-accent);border-radius:3px;padding:0 3px}
+footer{color:#6b7280;font-size:.85rem}

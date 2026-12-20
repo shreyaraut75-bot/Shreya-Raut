@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block title %}About{% endblock %}
+{% block content %}
+<h2>About ReviewMart</h2>
+<div class="panel mb-3"><p>ReviewMart helps shoppers understand product quality by analysing customer reviews with machine learning. It classifies each review as Positive, Neutral or Negative, then combines average rating, sentiment shares and review volume into a buying recommendation (never sentiment alone).</p>
+<h6>Technology</h6><p class="mb-0">Flask - SQLite - scikit-learn (TF-IDF + Logistic Regression) - NLTK - Pandas / NumPy - Joblib - Bootstrap 5 - Chart.js</p></div>
+<div class="panel"><h6>Model evaluation</h6>
+{% if metrics %}
+<p>{{ metrics.algorithm }}. Hold-out accuracy <b>{{ '%.1f'|format(metrics.accuracy*100) }}%</b>, macro-F1 <b>{{ '%.3f'|format(metrics.macro_f1) }}</b> ({{ metrics.n_train }} training / {{ metrics.n_test }} test reviews).</p>
+<table class="table table-sm w-auto"><thead><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>
+{% for l in metrics.labels %}<tr><td>{{ l }}</td><td>{{ '%.2f'|format(metrics.report[l]['precision']) }}</td><td>{{ '%.2f'|format(metrics.report[l]['recall']) }}</td><td>{{ '%.2f'|format(metrics.report[l]['f1-score']) }}</td></tr>{% endfor %}</tbody></table>
+<p class="small text-muted mb-0">Labels are derived from star ratings (4-5 Positive, 3 Neutral, 1-2 Negative). The Neutral class is the hardest to predict.</p>
+{% else %}<p class="text-muted mb-0">Run <code>python train_model.py</code> to generate the evaluation metrics.</p>{% endif %}</div>
+{% endblock %}

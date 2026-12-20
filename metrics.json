@@ -1,0 +1,67 @@
+{
+  "algorithm": "TF-IDF (1-2 grams) + Logistic Regression",
+  "accuracy": 0.8479,
+  "macro_f1": 0.702,
+  "n_train": 14255,
+  "n_test": 3564,
+  "labels": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "confusion_matrix": [
+    [
+      435,
+      87,
+      45
+    ],
+    [
+      84,
+      158,
+      67
+    ],
+    [
+      84,
+      175,
+      2429
+    ]
+  ],
+  "report": {
+    "Negative": {
+      "precision": 0.7213930348258707,
+      "recall": 0.7671957671957672,
+      "f1-score": 0.7435897435897436,
+      "support": 567.0
+    },
+    "Neutral": {
+      "precision": 0.3761904761904762,
+      "recall": 0.511326860841424,
+      "f1-score": 0.4334705075445816,
+      "support": 309.0
+    },
+    "Positive": {
+      "precision": 0.9559228650137741,
+      "recall": 0.9036458333333334,
+      "f1-score": 0.92904953145917,
+      "support": 2688.0
+    },
+    "accuracy": 0.8479236812570146,
+    "macro avg": {
+      "precision": 0.6845021253433736,
+      "recall": 0.7273894871235083,
+      "f1-score": 0.7020365941978318,
+      "support": 3564.0
+    },
+    "weighted avg": {
+      "precision": 0.8683483078131735,
+      "recall": 0.8479236812570146,
+      "f1-score": 0.8565776969721969,
+      "support": 3564.0
+    }
+  },
+  "label_distribution": {
+    "Positive": 13439,
+    "Negative": 2834,
+    "Neutral": 1546
+  }
+}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}{% block title %}{{ p.name[:40] }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('products') }}" class="btn btn-outline-primary btn-sm mb-3">&larr; Back to products</a>
+<div class="row g-4">
+  <div class="col-md-5"><div class="panel text-center" style="height:360px">
+    {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" style="max-height:100%;max-width:100%;object-fit:contain" referrerpolicy="no-referrer"
+      onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'noimg',textContent:'Image unavailable'}))">
+    {% else %}<div class="noimg">Image unavailable</div>{% endif %}</div></div>
+  <div class="col-md-7"><div class="panel">
+    <h3>{{ p.name }}</h3>
+    <div class="text-muted small mb-2">Product ID {{ p.product_id }} - {{ p.category }}</div>
+    <div class="mb-2"><span class="rating-pill {{ 'low' if p.avg_rating < 3.5 }}">{{ '%.1f'|format(p.avg_rating) }} &#9733;</span> <span class="text-muted">{{ p.n_reviews }} reviews</span></div>
+    <div class="fs-4 fw-bold mb-2">{% if p.price %}{{ currency }}{{ '%.2f'|format(p.price) }}{% else %}<span class="fs-6 text-muted fw-normal">Price unavailable</span>{% endif %}</div>
+    <p>{{ p.description or 'No description available.' }}</p>
+    <div class="alert alert-{{ p.recommendation.level }}"><b>{{ p.recommendation.label }}</b><br>{{ p.recommendation.reason }}</div>
+    <div class="row g-2 mb-3">
+      <div class="col-4"><div class="stat"><b class="text-success">{{ p.pos }}</b>Positive</div></div>
+      <div class="col-4"><div class="stat"><b class="text-secondary">{{ p.neu }}</b>Neutral</div></div>
+      <div class="col-4"><div class="stat"><b class="text-danger">{{ p.neg }}</b>Negative</div></div>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('analytics_page', pid=p.product_id) }}">Open analytics dashboard</a>
+  </div></div>
+</div>
+<h4 class="mt-4">Customer reviews</h4>
+<div class="btn-group mb-2">
+  {% for s in ['', 'Positive', 'Neutral', 'Negative'] %}<a class="btn btn-sm btn-outline-primary {{ 'active' if s == sentiment }}" href="{{ url_for('product_detail', pid=p.product_id, sentiment=s) }}">{{ s or 'All' }}</a>{% endfor %}
+</div>
+<div class="panel">
+  {% for r in reviews %}<div class="review">
+    <span class="rating-pill {{ 'low' if r.rating < 3 }}">{{ r.rating }} &#9733;</span>
+    {% if r.title %}<b class="ms-1">{{ r.title }}</b>{% endif %}
+    <span class="badge {{ {'Positive':'sent-pos','Neutral':'sent-neu','Negative':'sent-neg'}[r.sentiment] }} ms-1">{{ r.sentiment }}</span>
+    <div>{{ r.text }}</div></div>
+  {% else %}<p class="text-muted mb-0">No reviews to show.</p>{% endfor %}
+</div>
+<p class="small text-muted mt-2">Showing up to 60 reviews. Sentiment labels are predicted by the trained model.</p>
+{% endblock %}
